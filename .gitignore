@@ -1,0 +1,134 @@
+# TelexCore Sovereign — .gitignore
+# last touched: Nadia said she'd clean this up in January. it's June.
+# CR-2291 — still open, probably forever
+
+# === compiled / build artifacts ===
+*.class
+*.o
+*.obj
+*.pyc
+*.pyo
+__pycache__/
+*.so
+*.dll
+*.exe
+dist/
+build/
+target/
+*.egg-info/
+.eggs/
+
+# === java / maven (the legacy adapter uses java, don't ask) ===
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+.classpath
+.project
+.settings/
+
+# === python venv mess ===
+venv/
+env/
+.venv/
+.env
+*.env.local
+.env.production
+# TODO: ask Fatima why she has THREE .env files in her home dir on the prod box
+
+# === secrets — theoretically ===
+# realistically these are all still in the repo somewhere, see commit a3f9bc2
+secrets.yml
+secrets.json
+config/credentials.yml
+config/master.key
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+# ne pas committer les clés SWIFT, Dmitri
+swift_keys/
+hsm_tokens/
+
+# === the excel problem ===
+# previous compliance officer (Henrik?) left 47 patch files in xlsx format
+# we found them in march. some are still load-bearing. парадокс.
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+patch_from_Henrik/
+compliance_manual_FINAL.xlsx
+compliance_manual_FINAL_v2.xlsx
+compliance_manual_FINAL_v2_REALLYFINAL.xlsx
+compliance_manual_FINAL_v2_REALLYFINAL_USE_THIS_ONE.xlsx
+
+# === IDE / editor garbage ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === logs ===
+*.log
+logs/
+telex_audit.log
+# JIRA-8827 — telex_audit.log keeps showing up in PRs. added to gitignore AGAIN.
+crash_reports/
+
+# === test artifacts ===
+coverage/
+.coverage
+*.lcov
+htmlcov/
+.pytest_cache/
+test_output/
+tmp_test_*/
+
+# === node (the dashboard is react because of course it is) ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# === the folder ===
+# this WILL get committed. it always does.
+# i've added it here three times
+# Renata added it here once
+# it doesn't matter
+do_not_commit/
+DO_NOT_COMMIT/
+Do_Not_Commit/
+donotcommit/
+# 不要提交这个文件夹，我说真的
+
+# === country-specific compliance cache ===
+# 47 countries, 47 slightly different telex formats, one giant headache
+country_cache/
+telex_fmt_cache/
+*.telex.bak
+swift_sandbox_responses/
+
+# === misc ===
+*.bak
+*.tmp
+*.orig
+*.rej
+nohup.out
+.vagrant/
+Vagrantfile.local
+dump.rdb
+*.dump
+database_backup_*/
+# why does anyone have database backups in the repo. WHY.

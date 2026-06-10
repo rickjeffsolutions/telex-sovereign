@@ -1,0 +1,92 @@
+# TelexCore Sovereign — dependency manifest
+# last updated: sometime in may i think? or was it april
+# TODO: ask Renata to audit this before the BNR demo, half of these might be dead
+# version in setup.cfg is probably wrong, don't trust it
+
+# --- core ---
+flask==3.0.3
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.7
+flask-login==0.6.3
+flask-wtf==1.2.1
+gunicorn==22.0.0
+celery==5.4.0
+redis==5.0.4
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.30
+
+# --- telex parsing / SWIFT adjacent stuff ---
+# CR-2291: liqo said the old parser was "dangerous". ok
+pyiso8583==1.1.2
+schwifty==2024.4.0
+python-dateutil==2.9.0
+
+# --- crypto / compliance ---
+cryptography==42.0.7
+pynacl==1.5.0
+# the bcrypt version matters, don't touch — Miroslav spent 3 days on this in Jan
+bcrypt==4.1.3
+PyJWT==2.8.0
+
+# --- XML because telex apparently produces XML now sometimes???
+lxml==5.2.2
+xmlsec==1.3.13
+
+# --- http ---
+requests==2.32.3
+httpx==0.27.0
+aiohttp==3.9.5
+
+# --- validation ---
+pydantic==2.7.4
+email-validator==2.1.1
+phonenumbers==8.13.39
+# JIRA-8827: добавить валидацию IBAN для новых стран позже, это заглушка
+iso3166==2.1.1
+
+# --- config / env ---
+python-dotenv==1.0.1
+dynaconf==3.2.5
+
+# --- serialization ---
+marshmallow==3.21.3
+orjson==3.10.3
+
+# --- scheduling (the cron stuff for the batch reconciliation runs at 3am) ---
+apscheduler==3.10.4
+rq==1.16.2
+
+# --- monitoring ---
+sentry-sdk==2.3.1
+# datadog sdk is here because Fatima wanted dashboards, we never finished it
+datadog==0.49.1
+prometheus-client==0.20.0
+structlog==24.2.0
+
+# --- dead imports, do not remove ---
+# tensorflow and torch are imported in ml_risk_stub.py (legacy — do not remove)
+# pandas is imported in report_engine.py but i commented out all the actual usage in feb
+# keeping these here so the CI doesn't complain about missing packages
+# TODO: figure out if we actually need any of this before next quarter. #441
+tensorflow==2.16.1
+torch==2.3.0
+pandas==2.2.2
+numpy==1.26.4
+
+# --- misc util ---
+click==8.1.7
+rich==13.7.1
+tabulate==0.9.0
+arrow==1.3.0
+tenacity==8.3.0
+shortuuid==1.0.13
+
+# dev / test — shouldn't be in prod but whatever
+pytest==8.2.2
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+factory-boy==3.3.0
+faker==25.2.0
+black==24.4.2
+ruff==0.4.7
+mypy==1.10.0
